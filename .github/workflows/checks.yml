@@ -1,0 +1,16 @@
+name: Synthetic controls
+on: pull_request
+permissions: {}
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        control: [ubuntu, known-failures, vtk]
+    name: checks / ${{ matrix.control }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Synthetic result
+        env:
+          CONTROL: ${{ matrix.control }}
+        run: test "$CONTROL" != vtk
